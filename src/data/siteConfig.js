@@ -14,8 +14,8 @@ export const siteConfig = {
   ],
   cta: { header: "Let's Talk", primary: 'Start a Project', secondary: 'Explore Our Services', engagement: 'Discuss Your Project' },
   hero: {
-    title: 'Building Digital Experiences. Engineering Business Growth.',
-    text: 'From powerful applications and intelligent backend systems to stunning digital experiences, TAARASKIES helps businesses transform ideas into scalable technology solutions.',
+    title: 'Technology, made human.',
+    text: 'We design and build digital products, dependable software, and thoughtful experiences that help businesses move forward.',
   },
   about: {
     title: 'Technology That Moves Your Business Forward.',
@@ -33,9 +33,9 @@ export const siteConfig = {
     ['End-to-end technical support','One partner from first idea to ongoing maintenance.'],
   ],
   engagement: [
-    { icon: 'Briefcase', title: 'Project-Based Development', text: 'Solutions developed according to defined requirements and project scope.' },
-    { icon: 'Users', title: 'Dedicated Development Support', text: 'Flexible technical development and engineering assistance.' },
-    { icon: 'LifeBuoy', title: 'Ongoing Maintenance', text: 'Continuous support, bug fixing, improvements, and application maintenance.' },
+    { icon: 'Briefcase', visual: 'workflow', title: 'Project-Based Development', text: 'Solutions developed according to defined requirements and project scope.' },
+    { icon: 'Users', visual: 'people-team', title: 'Dedicated Development Support', text: 'Flexible technical development and engineering assistance.' },
+    { icon: 'LifeBuoy', visual: 'server-rack', title: 'Ongoing Maintenance', text: 'Continuous support, bug fixing, improvements, and application maintenance.' },
   ],
   contact: {
     title: "Have an Idea? Let's Build It Together.",

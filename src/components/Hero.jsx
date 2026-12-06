@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
-import { ChevronDown, Code2, ShieldCheck, Layers } from 'lucide-react'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { siteConfig as c } from '../data/siteConfig'
 import { go } from '../icons'
 
@@ -9,34 +9,43 @@ export default function Hero() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const ctx = gsap.context(() => {
-      gsap.from('.hero .word', { yPercent: 110, opacity: 0, duration: .9, stagger: .05, ease: 'power4.out' })
-      gsap.from('.hero-fade', { y: 20, opacity: 0, duration: .8, delay: .5, stagger: .12, ease: 'power3.out' })
-      gsap.from('.panel', { scale: .85, opacity: 0, duration: 1, delay: .4, stagger: .15, ease: 'power3.out' })
+      const intro = gsap.timeline({ defaults: { ease: 'power3.out' } })
+      intro
+        .from('.hero-eyebrow', { y: 16, opacity: 0, duration: .55 })
+        .from('.hero .word', { yPercent: 110, opacity: 0, duration: .85, stagger: .07, ease: 'power4.out' }, '-=.2')
+        .from('.hero-lead, .hero-actions, .hero-note', { y: 18, opacity: 0, duration: .6, stagger: .1 }, '-=.35')
+        .from('.hero-visual', { clipPath: 'inset(0 0 100% 0)', opacity: 0, duration: 1.1, ease: 'power4.inOut' }, '-=.8')
+        .from('.hero-photo-caption', { y: 12, opacity: 0, duration: .45 }, '-=.15')
     }, root)
     return () => ctx.revert()
   }, [])
   return (
-    <section id="home" className="hero" ref={root}>
-      <div className="aurora" aria-hidden="true" /><div className="grid-bg" aria-hidden="true" />
+    <section id="home" className="hero hero-editorial" ref={root}>
+      <div className="hero-orb" aria-hidden="true" />
       <div className="container hero-in">
         <div className="hero-copy">
-          <p className="pill hero-fade">{c.positioning}</p>
-          <h1>{c.hero.title.split(' ').map((w, i) => <span className="mask" key={i}><span className="word">{w}&nbsp;</span></span>)}</h1>
-          <p className="lead hero-fade">{c.hero.text}</p>
-          <div className="row hero-fade">
+          <p className="hero-eyebrow"><span aria-hidden="true" />{c.positioning}</p>
+          <h1 className="hero-title">{c.hero.title.split(' ').map((w, i) => <span className="mask" key={i}><span className="word">{w}&nbsp;</span></span>)}</h1>
+          <p className="lead hero-lead">{c.hero.text}</p>
+          <div className="row hero-actions">
             <button className="btn btn-primary" onClick={() => go('contact')}>{c.cta.primary}</button>
-            <button className="btn btn-ghost" onClick={() => go('services')}>{c.cta.secondary}</button>
+            <button className="btn btn-ghost hero-secondary" onClick={() => go('services')}>{c.cta.secondary}<ArrowUpRight size={16} /></button>
           </div>
+          <p className="hero-note">Thoughtful by design. Reliable by default.</p>
         </div>
-        <div className="scene" aria-hidden="true">
-          <img className="scene-art" src="/images/ai-technology.jpg" alt="AI lettering over a blue digital network" />
-          <div className="cube"><b /><b /><b /><b /><b /><b /></div>
-          <div className="panel p1"><Code2 size={18} /><span>Clean code</span></div>
-          <div className="panel p2"><Layers size={18} /><span>Scalable systems</span></div>
-          <div className="panel p3"><ShieldCheck size={18} /><span>Reliable delivery</span></div>
-        </div>
+        <figure className="hero-visual">
+          <img
+            className="hero-photo"
+            src="/images/editorial-workspace.jpg"
+            alt="A bright workspace with a laptop displaying code"
+          />
+          <div className="hero-photo-caption">
+            <span>Good technology starts with people.</span>
+            <ArrowDown size={18} aria-hidden="true" />
+          </div>
+        </figure>
       </div>
-      <button className="scroll-ind" aria-label="Scroll to About" onClick={() => go('about')}><ChevronDown /></button>
+      <span className="hero-index" aria-hidden="true">01 / 09</span>
     </section>
   )
 }

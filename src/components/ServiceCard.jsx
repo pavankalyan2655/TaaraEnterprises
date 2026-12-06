@@ -1,10 +1,11 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import { Check, ArrowRight } from 'lucide-react'
-import { Icon, go } from '../icons'
+import { go } from '../icons'
+import CardVisual from './CardVisual'
 export default function ServiceCard({ service: s, open, onToggle }) {
   return (
-    <motion.article layout className={`card service ${open ? 'is-open' : ''}`}>
-      <div className="icon-box"><Icon name={s.icon} size={24} /></div>
+    <motion.article layout transition={{ type: 'spring', stiffness: 280, damping: 22 }} className={`card service ${open ? 'is-open' : ''}`}>
+      <CardVisual image={s.visual} icon={s.icon} />
       <h3>{s.title}</h3>
       <p>{s.short}</p>
       <AnimatePresence initial={false}>
