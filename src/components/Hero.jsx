@@ -39,6 +39,7 @@ export default function Hero() {
             src="/images/editorial-workspace.jpg"
             alt="A bright workspace with a laptop displaying code"
           />
+          <div className="cube hero-cube" aria-hidden="true"><b /><b /><b /><b /><b /><b /></div>
           <div className="hero-photo-caption">
             <span>Good technology starts with people.</span>
             <ArrowDown size={18} aria-hidden="true" />
