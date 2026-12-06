@@ -1,0 +1,22 @@
+import { motion, AnimatePresence } from 'framer-motion'
+import { Check, ArrowRight } from 'lucide-react'
+import { Icon, go } from '../icons'
+export default function ServiceCard({ service: s, open, onToggle }) {
+  return (
+    <motion.article layout className={`card service ${open ? 'is-open' : ''}`}>
+      <div className="icon-box"><Icon name={s.icon} size={24} /></div>
+      <h3>{s.title}</h3>
+      <p>{s.short}</p>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div id={`svc-${s.id}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="expand">
+            <p>{s.description}</p>
+            <ul className="checks">{s.capabilities.map((k) => <li key={k}><Check size={15} />{k}</li>)}</ul>
+            <button className="link" onClick={() => go('contact')}>Enquire about this <ArrowRight size={15} /></button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <button className="link" aria-expanded={open} aria-controls={`svc-${s.id}`} onClick={onToggle}>{open ? 'Show less' : 'Learn More'}<ArrowRight size={15} className={open ? 'rot' : ''} /></button>
+    </motion.article>
+  )
+}
