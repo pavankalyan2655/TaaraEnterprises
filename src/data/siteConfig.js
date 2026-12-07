@@ -1,9 +1,9 @@
 // Central site configuration. Edit values here; no component changes needed.
 export const siteConfig = {
-  name: 'TAARASKIES',
+  name: 'TARASKIES',
   tagline: 'Engineering Ideas Into Digital Reality.',
   positioning: 'Technology. Creativity. Engineering. Growth.',
-  contactEmail: 'business@taaraskies.com',
+  contactEmail: 'business@taraskies.com',
   whatsapp: '', // e.g. 'https://wa.me/91XXXXXXXXXX' (leave empty to hide)
   linkedin: '', // e.g. 'https://www.linkedin.com/company/your-page' (leave empty to hide)
   privacyUrl: '#', termsUrl: '#',
@@ -19,7 +19,7 @@ export const siteConfig = {
   },
   about: {
     title: 'Technology That Moves Your Business Forward.',
-    text: 'TAARASKIES is a technology-focused organization dedicated to designing, developing, and maintaining modern digital solutions. We bring together engineering, creativity, and strategic thinking to help businesses build reliable applications, scalable systems, and meaningful digital experiences.',
+    text: 'TARASKIES is a technology-focused organization dedicated to designing, developing, and maintaining modern digital solutions. We bring together engineering, creativity, and strategic thinking to help businesses build reliable applications, scalable systems, and meaningful digital experiences.',
     capabilities: ['Software engineering','Application development','Web development','Technology consulting','System architecture','Digital product design','Application support and maintenance'],
   },
   why: [
@@ -39,7 +39,7 @@ export const siteConfig = {
   ],
   contact: {
     title: "Have an Idea? Let's Build It Together.",
-    text: "Whether you're starting a new digital product, modernizing an existing application, or looking for a reliable technology partner, TAARASKIES is ready to help.",
+    text: "Whether you're starting a new digital product, modernizing an existing application, or looking for a reliable technology partner, TARASKIES is ready to help.",
   },
   footerLinks: ['home','about','services','solutions','contact'],
   footerServices: ['Application Development','Website Development','UI/UX Design','Backend Engineering','System Design','IT Consulting','Maintenance & Support'],

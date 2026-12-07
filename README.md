@@ -1,6 +1,6 @@
 # TaaraEnterprises
 
-TAARASKIES technology consulting website built with React and Vite.
+TARASKIES technology consulting website built with React and Vite.
 
 ## Run locally
 
