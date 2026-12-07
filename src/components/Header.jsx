@@ -1,28 +1,25 @@
 import { useEffect, useState } from 'react'
 import { siteConfig as c } from '../data/siteConfig'
-import { Logo, go } from '../icons'
+import { Logo } from '../icons'
 
 export default function Header() {
   const [open, setOpen] = useState(false)
-  const [active, setActive] = useState('home')
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => {
-    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)), { rootMargin: '-45% 0px -50% 0px' })
-    c.nav.forEach((n) => { const el = document.getElementById(n.id); el && io.observe(el) })
     const s = () => setScrolled(window.scrollY > 20)
     window.addEventListener('scroll', s, { passive: true }); s()
-    return () => { io.disconnect(); window.removeEventListener('scroll', s) }
+    return () => window.removeEventListener('scroll', s)
   }, [])
-  const nav = (id) => { setOpen(false); go(id) }
+  const currentPath = window.location.pathname.replace(/\/+$/, '') || '/'
   return (
     <header className={`header ${scrolled ? 'scrolled' : ''}`}>
       <div className="container header-in">
-        <a href="#home" className="brand" onClick={(e) => { e.preventDefault(); nav('home') }}><Logo /><span>{c.name}</span></a>
+        <a href="/" className="brand"><Logo /><span>{c.name}</span></a>
         <nav className={`nav ${open ? 'open' : ''}`} aria-label="Primary">
           {c.nav.map((n) => (
-            <a key={n.id} href={`#${n.id}`} className={active === n.id ? 'active' : ''} aria-current={active === n.id ? 'true' : undefined} onClick={(e) => { e.preventDefault(); nav(n.id) }}>{n.label}</a>
+            <a key={n.href} href={n.href} className={currentPath === n.href.replace(/\/+$/, '') || (n.href === '/services/' && currentPath.startsWith('/services/')) ? 'active' : ''} aria-current={currentPath === n.href.replace(/\/+$/, '') ? 'page' : undefined} onClick={() => setOpen(false)}>{n.label}</a>
           ))}
-          <button className="btn btn-primary nav-cta" onClick={() => nav('contact')}>{c.cta.header}</button>
+          <a className="btn btn-primary nav-cta" href="/contact/" onClick={() => setOpen(false)}>{c.cta.header}</a>
         </nav>
         <button className={`burger ${open ? 'open' : ''}`} aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen(!open)}><i /><i /><i /></button>
       </div>

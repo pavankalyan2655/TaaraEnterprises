@@ -17,6 +17,7 @@ export default function ServiceCard({ service: s, open, onToggle }) {
           </motion.div>
         )}
       </AnimatePresence>
+      {s.url && <a className="link" href={s.url}>View service details <ArrowRight size={15} /></a>}
       <button className="link" aria-expanded={open} aria-controls={`svc-${s.id}`} onClick={onToggle}>{open ? 'Show less' : 'Learn More'}<ArrowRight size={15} className={open ? 'rot' : ''} /></button>
     </motion.article>
   )

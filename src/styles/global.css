@@ -248,3 +248,29 @@ input:focus,select:focus,textarea:focus{outline-color:var(--blue)}
   .card-visual{height:180px;margin:-1.2rem -1.2rem 1.15rem;border-radius:150px 150px 5px 5px}
   .card h3{min-height:3rem}
 }
+.nav a.nav-cta{color:#fff}
+.nav a.nav-cta:hover{color:#fff}
+.page-intro{padding:clamp(9rem,14vw,12rem) 0 4rem;background:linear-gradient(135deg,#f5e9e9 0%,#f0e9df 56%,#e9ebdf 100%)}
+.page-intro h1{max-width:18ch;font-size:clamp(2.8rem,6vw,5rem);margin-bottom:1.2rem}
+.page-intro .lead{max-width:68ch}
+.page-eyebrow{margin-bottom:1rem;color:#a8503e;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.project-note{margin-bottom:2rem;padding:1rem 1.25rem;border-left:3px solid #a8503e;background:rgba(255,253,249,.7);color:var(--muted)}
+.project-grid article h2{min-height:0;margin:0 0 .75rem;padding:0 0 .75rem;border-bottom:1px solid rgba(67,50,39,.15);font-size:1.45rem;line-height:1.12}
+.page-cta{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;margin-top:4rem;padding:2rem;background:#f5ecea;border-radius:12px}
+.page-cta h2{margin:0;font-size:clamp(1.7rem,3vw,2.4rem)}
+.service-detail-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.service-detail h2{margin-top:2rem;font-size:clamp(1.8rem,3vw,2.5rem)}
+.service-capabilities{margin-top:1.5rem}
+.service-cta{display:inline-flex;margin-top:2rem}
+.service-detail-card{padding:1.5rem;background:#fffdfa;border:1px solid rgba(67,50,39,.14);border-radius:12px}
+.service-detail-card .card-visual{margin:0 0 1.5rem;border-radius:180px 180px 5px 5px}
+.service-detail-card h2{margin:0 0 .75rem}
+.related-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:2rem}
+.related-card{display:block;color:inherit}
+.related-card .icon-box{margin-bottom:1rem}
+.related-card h3{min-height:0}
+.related-card .link{margin-top:1rem}
+@media(max-width:760px){
+ .service-detail-grid{grid-template-columns:1fr}
+ .page-cta{align-items:flex-start;flex-direction:column}
+}

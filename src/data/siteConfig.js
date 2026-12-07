@@ -8,9 +8,9 @@ export const siteConfig = {
   linkedin: '', // e.g. 'https://www.linkedin.com/company/your-page' (leave empty to hide)
   privacyUrl: '#', termsUrl: '#',
   nav: [
-    { label: 'Home', id: 'home' }, { label: 'About', id: 'about' },
-    { label: 'Services', id: 'services' }, { label: 'Solutions', id: 'solutions' },
-    { label: 'Our Process', id: 'process' }, { label: 'Contact', id: 'contact' },
+    { label: 'Home', href: '/' }, { label: 'About', href: '/about/' },
+    { label: 'Services', href: '/services/' }, { label: 'Our Work', href: '/projects/' },
+    { label: 'Contact', href: '/contact/' },
   ],
   cta: { header: "Let's Talk", primary: 'Start a Project', secondary: 'Explore Our Services', engagement: 'Discuss Your Project' },
   hero: {
@@ -41,6 +41,9 @@ export const siteConfig = {
     title: "Have an Idea? Let's Build It Together.",
     text: "Whether you're starting a new digital product, modernizing an existing application, or looking for a reliable technology partner, TARASKIES is ready to help.",
   },
-  footerLinks: ['home','about','services','solutions','contact'],
-  footerServices: ['Application Development','Website Development','UI/UX Design','Backend Engineering','System Design','IT Consulting','Maintenance & Support'],
+  footerLinks: [
+    { label: 'Home', href: '/' }, { label: 'About', href: '/about/' },
+    { label: 'Services', href: '/services/' }, { label: 'Our Work', href: '/projects/' },
+    { label: 'Contact', href: '/contact/' },
+  ],
 }
